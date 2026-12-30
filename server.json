@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.vgncloud/sandbox",
+  "description": "Isolated Linux VMs for AI coding agents, hosted in Helsinki. Run code, tests and previews.",
+  "title": "VGNCloud Sandbox",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://vgncloud.com/sandbox/mcp",
+      "headers": [
+        {
+          "description": "Bearer token: Bearer <your VGN Sandbox API key>",
+          "isRequired": true,
+          "isSecret": true,
+          "name": "Authorization"
+        }
+      ]
+    }
+  ]
+}
