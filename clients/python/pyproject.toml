@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vgn-sandbox"
+version = "1.0.0"
+description = "Client for VGNCloud Sandbox: isolated Linux VMs for AI coding agents, hosted in Helsinki."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "VGNCloud" }]
+keywords = ["sandbox", "ai-agents", "code-execution", "firecracker"]
+
+[project.urls]
+Homepage = "https://vgncloud.com/sandbox/"
+Documentation = "https://vgncloud.com/sandbox/docs/"
+Repository = "https://github.com/VGNCloud/sandbox-mcp"
+
+[tool.setuptools]
+py-modules = ["vgn_sandbox"]

@@ -1,0 +1,25 @@
+{
+  "name": "vgn-sandbox",
+  "version": "1.0.0",
+  "description": "Client for VGNCloud Sandbox: isolated Linux VMs for AI coding agents, hosted in Helsinki.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./vgn-sandbox.d.mts",
+      "default": "./vgn-sandbox.mjs"
+    }
+  },
+  "types": "./vgn-sandbox.d.mts",
+  "files": ["vgn-sandbox.mjs", "vgn-sandbox.d.mts"],
+  "engines": { "node": ">=20" },
+  "license": "MIT",
+  "author": "VGNCloud",
+  "keywords": ["sandbox", "ai-agents", "code-execution", "firecracker"],
+  "homepage": "https://vgncloud.com/sandbox/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VGNCloud/sandbox-mcp.git",
+    "directory": "clients/js"
+  },
+  "publishConfig": { "access": "public" }
+}

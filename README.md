@@ -94,7 +94,14 @@ The transport is Streamable HTTP. [server.json](server.json) is the entry in the
 
 ## Python, JavaScript and curl
 
-Each client is one file and needs nothing else. Python must be 3.9 or newer, and Node.js 20 or newer. The examples start a VM, run a program in it and delete it.
+Install the client for your language. Python must be 3.9 or newer, and Node.js 20 or newer. Each client is one file and needs nothing else.
+
+```sh
+pip install vgn-sandbox
+npm install vgn-sandbox
+```
+
+The examples start a VM, run a program in it and delete it. From a clone of this repository they run without installing anything.
 
 ```sh
 PYTHONPATH=clients/python python3 examples/start.py
