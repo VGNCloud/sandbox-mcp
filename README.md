@@ -62,10 +62,10 @@ The transport is Streamable HTTP. [server.json](server.json) is the entry in the
 
 ## Claude Code plugin
 
-This repository is a Claude Code plugin. Once it is approved, you can install it from the Claude Directory or with `/plugin`. To load this checkout locally:
+The Claude Code plugin lives in `plugin/`. Once it is approved, you can install it from the Claude Directory or with `/plugin`. To load it locally:
 
 ```sh
-claude --plugin-dir .
+claude --plugin-dir ./plugin
 ```
 
 ## What you can do
