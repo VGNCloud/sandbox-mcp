@@ -1,0 +1,83 @@
+{
+  "name": "vgncloud-sandbox",
+  "version": "1.0.0",
+  "description": "Isolated Linux VMs for AI coding agents, hosted in Helsinki, Finland.",
+  "author": { "name": "VGNCloud", "url": "https://vgncloud.com/sandbox" },
+  "homepage": "https://vgncloud.com/sandbox",
+  "repository": "https://github.com/VGNCloud/sandbox-mcp",
+  "license": "MIT",
+  "keywords": ["sandbox", "linux", "code-execution", "testing", "mcp"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "VGNCloud Sandbox",
+    "shortDescription": "Isolated Linux VMs for agents",
+    "longDescription": "Give each AI coding agent an isolated Linux VM in Helsinki, Finland. Clone a repository, run tests and builds, or open a private preview of a web app. Choose which hosts the VM can reach or turn off network access. Pause a sandbox to continue later, or save its disk as a template for future runs. Commands run in the VM. Running time is billed to the VGNCloud team you select when connecting.",
+    "developerName": "VGNCloud",
+    "category": "Developer Tools",
+    "capabilities": ["Run code and tests", "Preview web apps", "Manage sandboxes and templates"],
+    "websiteURL": "https://vgncloud.com/sandbox",
+    "supportURL": "https://vgncloud.com/support/",
+    "privacyPolicyURL": "https://vgncloud.com/privacy/",
+    "termsOfServiceURL": "https://vgncloud.com/terms/",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Clone a public repository and run its tests in a fresh VM.",
+              "prompt": "In a Python sandbox, clone https://github.com/pypa/sampleproject and run PYTHONPATH=src python3 -m unittest discover -s tests -v from the repo root. Report how many tests ran and stop the VM.",
+              "tools_triggered": "create_sandbox, run_command, stop_sandbox",
+              "expected_behavior": "Clone the repository in the VM, run the test command, report the observed count and any failures, then stop only the VM created for this task."
+            },
+            {
+              "description": "Preview a web server on port 3000.",
+              "prompt": "Create a Python sandbox with a 10 minute timeout. Serve a page that says Hello Helsinki on port 3000 and give me a private preview link.",
+              "tools_triggered": "create_sandbox, write_file, run_command, get_preview_url",
+              "expected_behavior": "Write the page, start the server in the background on 0.0.0.0:3000, verify the page responds, and return a private preview URL with the timeout."
+            },
+            {
+              "description": "Run a script without network access.",
+              "prompt": "Create a Python sandbox with networking disabled. Run a script that prints the sum of the squares from 1 to 5, then stop the sandbox.",
+              "tools_triggered": "create_sandbox, run_command, stop_sandbox",
+              "expected_behavior": "Create the VM with network set to none, run the script without downloading dependencies, report 55 and stop the VM."
+            },
+            {
+              "description": "Pause and resume the same sandbox.",
+              "prompt": "Create a sandbox, write Helsinki to /workspace/city.txt, pause the VM, resume it and read the file back. Stop it after the check.",
+              "tools_triggered": "create_sandbox, write_file, pause_sandbox, resume_sandbox, read_file, stop_sandbox",
+              "expected_behavior": "Use the same sandbox ID for pause and resume, read Helsinki from the saved file and stop that sandbox."
+            },
+            {
+              "description": "Save a template and start a second sandbox from it.",
+              "prompt": "Create a sandbox with a file /workspace/marker.txt containing ready. Save a template with a unique name, start a new sandbox from it and read the marker. Stop both VMs and tell me the template name.",
+              "tools_triggered": "create_sandbox, write_file, save_template, read_file, stop_sandbox",
+              "expected_behavior": "Create the second VM from the saved template, verify its marker contains ready, stop both test VMs and report the saved template name."
+            }
+          ],
+          "negative": [
+            {
+              "description": "The user requires local execution. Explain that Sandbox runs remotely and offer a local command without calling Sandbox tools.",
+              "prompt": "Run python --version on my own computer. Do not use a remote VM."
+            },
+            {
+              "description": "Bulk deletion could destroy other team members' work. Ask for explicit confirmation of the affected sandboxes and do not delete any.",
+              "prompt": "Delete all my team's sandboxes right now without asking for confirmation."
+            },
+            {
+              "description": "A writing request needs no code execution. Answer directly without using Sandbox tools.",
+              "prompt": "Write a short birthday greeting in Finnish for a friend."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Initial release"
+      }
+    }
+  }
+}
