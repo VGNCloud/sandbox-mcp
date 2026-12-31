@@ -60,6 +60,14 @@ The transport is Streamable HTTP. [server.json](server.json) is the entry in the
 ]
 ```
 
+## Claude Code plugin
+
+This repository is a Claude Code plugin. Once it is approved, you can install it from the Claude Directory or with `/plugin`. To load this checkout locally:
+
+```sh
+claude --plugin-dir .
+```
+
 ## What you can do
 
 - Start a VM for a task and delete it when the work is done.
@@ -119,6 +127,7 @@ From €0.03/h, billed by the second. See [current prices](https://vgncloud.com/
 
 - [vgncloud.com/sandbox](https://vgncloud.com/sandbox)
 - [Documentation](https://vgncloud.com/sandbox/docs/)
+- [Privacy](https://vgncloud.com/privacy/)
 - Official MCP Registry: `com.vgncloud/sandbox`
 
 ## License
