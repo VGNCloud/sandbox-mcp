@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "vgncloud-sandbox": {
+      "type": "http",
+      "url": "https://vgncloud.com/sandbox/mcp",
+      "headers": { "Authorization": "Bearer ${user_config.api_key}" }
+    }
+  }
+}

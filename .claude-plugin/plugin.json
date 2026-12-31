@@ -1,0 +1,19 @@
+{
+  "name": "vgncloud-sandbox",
+  "displayName": "VGNCloud Sandbox",
+  "version": "1.0.0",
+  "description": "Isolated Linux VMs for AI coding agents, hosted in Helsinki, Finland.",
+  "author": { "name": "VGNCloud", "url": "https://vgncloud.com/sandbox" },
+  "homepage": "https://vgncloud.com/sandbox",
+  "repository": "https://github.com/VGNCloud/sandbox-mcp",
+  "license": "MIT",
+  "keywords": ["sandbox", "code-execution", "vm", "agents", "mcp", "europe"],
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "VGNCloud Sandbox API key",
+      "description": "Create one at vgncloud.com/sandbox",
+      "sensitive": true
+    }
+  }
+}
