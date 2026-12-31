@@ -10,6 +10,9 @@
   "keywords": ["sandbox", "code-execution", "vm", "agents", "mcp", "europe"],
   "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://vgncloud.com/privacy/",
+  "termsOfServiceUrl": "https://vgncloud.com/terms/",
+  "documentationUrl": "https://vgncloud.com/sandbox/docs/",
+  "supportUrl": "https://vgncloud.com/support/",
   "userConfig": {
     "api_key": {
       "type": "string",
