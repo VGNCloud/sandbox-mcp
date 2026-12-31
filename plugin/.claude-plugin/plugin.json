@@ -8,6 +8,8 @@
   "repository": "https://github.com/VGNCloud/sandbox-mcp",
   "license": "MIT",
   "keywords": ["sandbox", "code-execution", "vm", "agents", "mcp", "europe"],
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://vgncloud.com/privacy/",
   "userConfig": {
     "api_key": {
       "type": "string",
